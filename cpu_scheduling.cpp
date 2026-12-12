@@ -546,6 +546,7 @@ void read_file()
 
 void trace(Result r)
 {
+    string sep(6 + 2 * (lastInstant + 1), '-');
     printf("%-6s", r.policy.c_str());
     int t = 0;
     for (int i = 0; i <= lastInstant; i++)
@@ -555,8 +556,7 @@ void trace(Result r)
         if (t == 10)
             t = 0;
     }
-    cout << '\n';
-    cout << "------------------------------------------------" << '\n';
+    printf("\n%s\n", sep.c_str());
     for (int i = 0; i < n; i++)
     {
         printf("%-6c|", processes[i].name);
@@ -577,8 +577,7 @@ void trace(Result r)
         }
         printf(" \n");
     }
-    cout << "------------------------------------------------" << '\n'
-         << '\n';
+    printf("%s\n\n", sep.c_str());
 }
 
 void stats(Result r)
